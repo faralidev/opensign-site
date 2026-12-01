@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenSign — Sign PDFs with your Japanese My Number Card</title>
+<meta name="description" content="OpenSign signs PDFs with your Japanese My Number Card. Legally binding signatures, fully local processing, no account, no trackers.">
+<meta name="theme-color" content="#00695C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2300695C'/%3E%3Cpath d='M18 40c6-14 10 6 16-8s8 4 12-4' fill='none' stroke='%237fd8ca' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  /* ============================================================
+     OpenSign marketing site — single file, offline-first.
+     No external fonts, images, CSS, JS, or analytics.
+     ============================================================ */
+
+  :root {
+    --teal-950: #002b26;
+    --teal-900: #00332e;
+    --teal-800: #00463f;
+    --teal-700: #005a50;
+    --teal-600: #00695c;
+    --teal-500: #008577;
+    --teal-400: #1aa093;
+    --mint: #7fd8ca;
+    --mint-soft: #c9f2ea;
+    --paper: #f6faf9;
+    --card: #ffffff;
+    --ink: #0d2621;
+    --ink-soft: #405a54;
+    --line: #dce8e5;
+    --amber: #b26a00;
+    --radius: 18px;
+    --shadow: 0 10px 30px rgba(0, 51, 46, .10);
+    --shadow-lg: 0 24px 60px rgba(0, 51, 46, .18);
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+            Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3 { line-height: 1.15; margin: 0; letter-spacing: -0.02em; }
+
+  a { color: var(--teal-600); }
+
+  img, svg { display: block; }
+
+  .wrap {
+    width: min(1120px, 100% - 2.5rem);
+    margin-inline: auto;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0);
+    white-space: nowrap; border: 0;
+  }
+
+  /* ---------- Header ---------- */
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: saturate(140%) blur(12px);
+    background: rgba(246, 250, 249, .86);
+    border-block-end: 1px solid var(--line);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-block: .8rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    font-weight: 750;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+    color: var(--teal-900);
+    text-decoration: none;
+    margin-inline-end: auto;
+  }
+
+  .brand-mark {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(145deg, var(--teal-500), var(--teal-800));
+    display: grid; place-items: center;
+    box-shadow: 0 4px 12px rgba(0, 105, 92, .35);
+    flex: none;
+  }
+
+  .brand-mark svg { width: 20px; height: 20px; }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 1.35rem;
+    font-size: .93rem;
+    font-weight: 550;
+  }
+
+  .nav a { color: var(--ink-soft); text-decoration: none; }
+  .nav a:hover { color: var(--teal-600); }
+
+  .nav .nav-cta {
+    background: var(--teal-600);
+    color: #fff;
+    padding: .5rem 1rem;
+    border-radius: 999px;
+    font-weight: 650;
+  }
+  .nav .nav-cta:hover { background: var(--teal-700); color: #fff; }
+
+  @media (max-width: 720px) {
+    .nav a:not(.nav-cta) { display: none; }
+  }
+
+  /* ---------- Buttons ---------- */
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 48px;
+    padding: .75rem 1.35rem;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    font: inherit;
+    font-weight: 650;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    text-align: center;
+  }
+
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+
+  .btn-primary {
+    background: var(--teal-600);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(0, 105, 92, .28);
+  }
+  .btn-primary:hover { background: var(--teal-700); }
+
+  .btn-ghost {
+    background: #fff;
+    color: var(--teal-800);
+    border-color: var(--line);
+  }
+  .btn-ghost:hover { border-color: var(--teal-400); }
+
+  .btn-block { width: 100%; }
+
+  .btn.is-pending {
+    opacity: .72;
+    cursor: not-allowed;
+  }
+
+  /* ---------- Hero ---------- */
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(2.6rem, 6vw, 5rem) clamp(2.8rem, 6vw, 5.5rem);
+    background:
+      radial-gradient(60% 90% at 85% 0%, rgba(0, 133, 119, .16), transparent 65%),
+      radial-gradient(50% 70% at 0% 100%, rgba(127, 216, 202, .22), transparent 60%),
+      linear-gradient(180deg, #fbfdfc, var(--paper));
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.08fr .92fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    background: var(--mint-soft);
+    color: var(--teal-800);
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    padding: .38rem .75rem;
+    border-radius: 999px;
+    margin-block-end: 1.1rem;
+  }
+
+  .eyebrow .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--teal-500);
+    box-shadow: 0 0 0 3px rgba(0, 133, 119, .18);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.25rem);
+    font-weight: 800;
+    color: var(--teal-950);
+    letter-spacing: -0.035em;
+  }
+
+  .hero h1 .accent {
+    background: linear-gradient(100deg, var(--teal-500), var(--teal-700));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .tagline {
+    margin-block: 1.15rem 0;
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    color: var(--ink-soft);
+    max-width: 34rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-block-start: 1.8rem;
+  }
+
+  .hero-note {
+    margin-block-start: 1.35rem;
+    font-size: .86rem;
+    color: var(--ink-soft);
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem 1.1rem;
+  }
+
+  .hero-note span { display: inline-flex; align-items: center; gap: .35rem; }
+  .hero-note svg { width: 15px; height: 15px; color: var(--teal-500); flex: none; }
+
+  /* ---------- Phone mockup (pure CSS) ---------- */
+
+  .mockup-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 460px;
+    isolation: isolate;
+  }
+
+  .mockup-glow {
+    position: absolute;
+    inset-block-start: 12%;
+    inset-inline: 8%;
+    height: 70%;
+    background: radial-gradient(closest-side, rgba(0, 105, 92, .30), transparent 72%);
+    filter: blur(12px);
+    z-index: -1;
+  }
+
+  .phone {
+    position: relative;
+    width: 260px;
+    height: 520px;
+    border-radius: 42px;
+    padding: 10px;
+    background: linear-gradient(160deg, #123f3a, #04211e 60%, #010d0c);
+    box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, .18);
+    transform: rotate(-3deg);
+    transition: transform .5s ease;
+  }
+
+  .phone:hover { transform: rotate(0deg) translateY(-4px); }
+
+  .phone::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 18px;
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    width: 84px;
+    height: 9px;
+    border-radius: 999px;
+    background: #02110f;
+    z-index: 3;
+  }
+
+  .screen {
+    height: 100%;
+    border-radius: 34px;
+    overflow: hidden;
+    position: relative;
+    background:
+      radial-gradient(120% 80% at 20% 0%, #0e8a7c 0%, #00695c 42%, #004a43 78%, #00332e 100%);
+    display: flex;
+    flex-direction: column;
+    padding: 2.3rem 1rem 1rem;
+    color: #eafffb;
+  }
+
+  .screen::after {
+    content: "";
+    position: absolute;
+    inset-block-start: -30%;
+    inset-inline-end: -45%;
+    width: 85%;
+    height: 60%;
+    background: radial-gradient(closest-side, rgba(127, 216, 202, .28), transparent 70%);
+    pointer-events: none;
+  }
+
+  .screen-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: .68rem;
+    font-weight: 650;
+    opacity: .9;
+    position: relative;
+    z-index: 1;
+  }
+
+  .screen-title {
+    margin-block-start: 1.1rem;
+    font-size: 1.28rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    position: relative;
+    z-index: 1;
+  }
+
+  .screen-sub {
+    font-size: .7rem;
+    opacity: .78;
+    margin-block-start: .15rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .doc-card {
+    margin-block-start: 1rem;
+    background: rgba(255, 255, 255, .96);
+    color: var(--ink);
+    border-radius: 14px;
+    padding: .85rem .8rem;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .25);
+    position: relative;
+    z-index: 1;
+    animation: floaty 5s ease-in-out infinite;
+  }
+
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .doc-top {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .66rem;
+    font-weight: 700;
+    color: var(--teal-700);
+  }
+
+  .doc-top .pdf {
+    background: #ffe9e6;
+    color: #b3251b;
+    font-size: .5rem;
+    padding: .12rem .3rem;
+    border-radius: 4px;
+    font-weight: 800;
+    letter-spacing: .03em;
+  }
+
+  .doc-lines { margin-block-start: .55rem; display: grid; gap: .3rem; }
+  .doc-lines i {
+    display: block;
+    height: 5px;
+    border-radius: 3px;
+    background: #e3ece9;
+  }
+  .doc-lines i:nth-child(1) { width: 88%; }
+  .doc-lines i:nth-child(2) { width: 96%; }
+  .doc-lines i:nth-child(3) { width: 70%; }
+  .doc-lines i:nth-child(4) { width: 82%; }
+
+  .doc-sign {
+    margin-block-start: .65rem;
+    border-block-start: 1px dashed #cfe0db;
+    padding-block-start: .5rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: .5rem;
+  }
+
+  .sign-squiggle { width: 92px; height: 26px; color: var(--teal-600); }
+
+  .signed-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .22rem;
+    font-size: .53rem;
+    font-weight: 750;
+    color: #0b7a3e;
+    background: #e2f6e9;
+    padding: .18rem .4rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .signed-badge svg { width: 9px; height: 9px; }
+
+  .screen-status {
+    margin-block-start: auto;
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    background: rgba(0, 38, 34, .45);
+    border: 1px solid rgba(201, 242, 234, .22);
+    border-radius: 12px;
+    padding: .55rem .65rem;
+    font-size: .63rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .nfc-badge {
+    width: 30px; height: 30px;
+    border-radius: 9px;
+    background: rgba(127, 216, 202, .16);
+    display: grid; place-items: center;
+    flex: none;
+  }
+  .nfc-badge svg { width: 17px; height: 17px; color: var(--mint); }
+
+  .screen-status b { display: block; font-size: .66rem; font-weight: 700; }
+  .screen-status span { opacity: .74; font-size: .58rem; }
+
+  /* Floating card chip */
+  .card-chip {
+    position: absolute;
+    inset-block-end: 8%;
+    inset-inline-start: -6%;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: .6rem .85rem .6rem .65rem;
+    box-shadow: var(--shadow);
+    transform: rotate(2deg);
+    animation: floaty 6s ease-in-out infinite .4s;
+  }
+
+  .card-chip .mini-card {
+    width: 42px; height: 28px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #d9efe9, #a9dcd2);
+    position: relative;
+    flex: none;
+    border: 1px solid #b7ded6;
+  }
+  .card-chip .mini-card::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 6px; inset-inline-start: 6px;
+    width: 9px; height: 7px;
+    border-radius: 2px;
+    background: #e8b85c;
+  }
+  .card-chip strong { display: block; font-size: .72rem; line-height: 1.2; }
+  .card-chip small { font-size: .6rem; color: var(--ink-soft); }
+
+  @media (max-width: 880px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .mockup-stage { min-height: 500px; order: -1; }
+    .phone { transform: rotate(-2deg) scale(.92); }
+  }
+
+  /* ---------- Section scaffolding ---------- */
+
+  section { padding-block: clamp(3rem, 6vw, 5rem); }
+
+  .section-head { max-width: 44rem; margin-block-end: clamp(1.8rem, 4vw, 2.8rem); }
+
+  .section-kicker {
+    font-size: .78rem;
+    font-weight: 750;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--teal-600);
+    margin-block-end: .6rem;
+  }
+
+  .section-head h2 {
+    font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+    font-weight: 780;
+    color: var(--teal-950);
+  }
+
+  .section-head p {
+    margin-block: .8rem 0;
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+  }
+
+  /* ---------- Features ---------- */
+
+  .features { background: #fff; border-block: 1px solid var(--line); }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(248px, 1fr));
+    gap: 1rem;
+  }
+
+  .feature {
+    padding: 1.35rem 1.3rem 1.45rem;
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, #fbfdfc, #f4f9f7);
+    border: 1px solid var(--line);
+    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+  }
+
+  .feature:hover {
+    border-color: #bfe0d9;
+    box-shadow: 0 10px 24px rgba(0, 51, 46, .07);
+    transform: translateY(-2px);
+  }
+
+  .feature-icon {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    display: grid; place-items: center;
+    background: var(--mint-soft);
+    color: var(--teal-700);
+    margin-block-end: .9rem;
+  }
+  .feature-icon svg { width: 22px; height: 22px; }
+
+  .feature h3 { font-size: 1.02rem; font-weight: 720; margin-block-end: .35rem; }
+  .feature p { margin: 0; font-size: .91rem; color: var(--ink-soft); }
+
+  .feature.tag-privacy {
+    background: linear-gradient(160deg, var(--teal-700), var(--teal-900));
+    border-color: transparent;
+    color: #eafffb;
+  }
+  .feature.tag-privacy h3 { color: #fff; }
+  .feature.tag-privacy p { color: rgba(234, 255, 251, .78); }
+  .feature.tag-privacy .feature-icon { background: rgba(201, 242, 234, .16); color: var(--mint); }
+
+  /* ---------- Pricing ---------- */
+
+  .pricing { background: linear-gradient(180deg, var(--paper), #eef7f4); }
+
+  .plan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.1rem;
+    align-items: stretch;
+  }
+
+  @media (max-width: 820px) {
+    .plan-grid { grid-template-columns: 1fr; max-width: 26rem; margin-inline: auto; }
+  }
+
+  .plan {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 1.6rem 1.45rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 0 rgba(0, 51, 46, .03);
+  }
+
+  .plan.is-featured {
+    border-color: var(--teal-500);
+    box-shadow: var(--shadow);
+    background: linear-gradient(180deg, #fff, #f7fdfb);
+  }
+
+  .plan-flag {
+    position: absolute;
+    inset-block-start: -0.8rem;
+    inset-inline-start: 1.45rem;
+    background: linear-gradient(100deg, var(--teal-500), var(--teal-700));
+    color: #fff;
+    font-size: .68rem;
+    font-weight: 750;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: .3rem .7rem;
+    border-radius: 999px;
+    box-shadow: 0 6px 14px rgba(0, 105, 92, .3);
+  }
+
+  .plan h3 { font-size: 1.05rem; font-weight: 720; color: var(--teal-900); }
+
+  .price {
+    display: flex;
+    align-items: baseline;
+    gap: .3rem;
+    margin-block: .65rem .1rem;
+  }
+  .price .amount { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.04em; color: var(--teal-950); }
+  .price .per { font-size: .82rem; color: var(--ink-soft); font-weight: 600; }
+
+  .plan .plan-sub { margin: 0 0 1.1rem; font-size: .84rem; color: var(--ink-soft); }
+
+  .plan ul {
+    list-style: none;
+    margin: 0 0 1.3rem;
+    padding: 0;
+    display: grid;
+    gap: .55rem;
+    font-size: .9rem;
+    color: var(--ink);
+  }
+
+  .plan li { display: flex; align-items: flex-start; gap: .5rem; }
+  .plan li svg { width: 16px; height: 16px; color: var(--teal-500); flex: none; margin-block-start: .18rem; }
+
+  .plan .btn { margin-block-start: auto; }
+
+  .checkout-note {
+    margin-block-start: .6rem;
+    font-size: .76rem;
+    color: var(--amber);
+    text-align: center;
+  }
+
+  .pricing-foot {
+    margin-block-start: 1.6rem;
+    text-align: center;
+    font-size: .86rem;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- Downloads ---------- */
+
+  .downloads { background: var(--teal-950); color: #eafffb; }
+
+  .downloads .section-head h2 { color: #fff; }
+  .downloads .section-head p { color: rgba(234, 255, 251, .74); }
+  .downloads .section-kicker { color: var(--mint); }
+
+  .store-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: .9rem;
+  }
+
+  .store-btn {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    padding: .9rem 1.1rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(201, 242, 234, .22);
+    color: #fff;
+    text-decoration: none;
+    transition: background .18s ease, border-color .18s ease, transform .18s ease;
+    min-height: 68px;
+  }
+
+  .store-btn:hover {
+    background: rgba(255, 255, 255, .12);
+    border-color: rgba(127, 216, 202, .5);
+    transform: translateY(-2px);
+  }
+
+  .store-btn svg { width: 26px; height: 26px; flex: none; color: var(--mint); }
+  .store-btn .store-text { display: flex; flex-direction: column; line-height: 1.25; }
+  .store-btn .store-text small { font-size: .66rem; letter-spacing: .07em; text-transform: uppercase; opacity: .7; }
+  .store-btn .store-text strong { font-size: .98rem; font-weight: 700; }
+
+  .store-btn.is-pending { opacity: .82; cursor: not-allowed; }
+
+  /* The official store badges stand alone on their own row: no border,
+     no background — the badge artwork is the button. */
+  .store-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: .9rem;
+    margin-block-end: 1.1rem;
+  }
+
+  .store-badge { line-height: 0; }
+  .store-badge img { display: block; height: 54px; width: auto; }
+  .store-badge.is-pending { opacity: .82; cursor: not-allowed; }
+
+  .dl-extras {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem 2.4rem;
+    margin-block-start: 1.5rem;
+  }
+
+  .dl-qr { display: flex; align-items: center; gap: 1rem; }
+  .dl-qr-code {
+    width: 108px; height: 108px;
+    background: #fff;
+    padding: 6px;
+    border-radius: 10px;
+    flex: none;
+  }
+  .dl-qr-code svg { width: 100%; height: 100%; display: block; }
+  .dl-qr p { margin: 0; max-width: 270px; font-size: .82rem; line-height: 1.5; color: rgba(234, 255, 251, .74); }
+
+  .gh-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .55rem 1rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(201, 242, 234, .22);
+    color: #eafffb;
+    text-decoration: none;
+    font-size: .85rem;
+    transition: border-color .18s ease, background .18s ease;
+  }
+  .gh-link:hover { background: rgba(255, 255, 255, .12); border-color: rgba(127, 216, 202, .5); }
+  .gh-link svg { width: 16px; height: 16px; flex: none; }
+
+  .download-note {
+    margin-block-start: 1.4rem;
+    font-size: .82rem;
+    color: rgba(234, 255, 251, .62);
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem 1.2rem;
+  }
+
+  .download-note span { display: inline-flex; align-items: center; gap: .4rem; }
+  .download-note svg { width: 15px; height: 15px; color: var(--mint); flex: none; }
+
+  /* ---------- Trust strip ---------- */
+
+  .trust { background: #fff; border-block-start: 1px solid var(--line); padding-block: 2.2rem; }
+
+  .trust-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    font-size: .88rem;
+    color: var(--ink-soft);
+  }
+
+  .trust-item { display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; }
+  .trust-item svg { width: 18px; height: 18px; color: var(--teal-500); flex: none; }
+
+  /* ---------- Footer ---------- */
+
+  .site-footer {
+    background: #fff;
+    padding-block: 2rem;
+    font-size: .86rem;
+    color: var(--ink-soft);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .footer-links { display: flex; flex-wrap: wrap; gap: 1.1rem; }
+  .footer-links a { color: var(--ink-soft); text-decoration: none; }
+  .footer-links a:hover { color: var(--teal-600); text-decoration: underline; }
+
+  .lang-note {
+    margin-block-start: 1rem;
+    text-align: center;
+    font-size: .78rem;
+    color: #6a827c;
+  }
+
+  /* ---------- Toast ---------- */
+
+  .toast {
+    position: fixed;
+    inset-block-end: 1.25rem;
+    inset-inline: 50%;
+    translate: -50% 0;
+    transform: translateY(20px);
+    opacity: 0;
+    pointer-events: none;
+    background: var(--teal-950);
+    color: #eafffb;
+    padding: .75rem 1.1rem;
+    border-radius: 12px;
+    font-size: .88rem;
+    box-shadow: var(--shadow-lg);
+    z-index: 100;
+    transition: opacity .2s ease, transform .2s ease;
+    max-width: calc(100% - 2rem);
+    text-align: center;
+  }
+
+  .toast.is-visible { opacity: 1; transform: translateY(0); }
+
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+    }
+  }
+
+  /* Print-friendly fallback */
+  @media print {
+    .site-header, .hero-actions, .toast, .store-grid { display: none; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================================================================
+     EDIT THIS BLOCK — the only place you need to change links.
+     Fill in the URLs once each store listing / checkout exists.
+     Leave a value as "" (or "#") until then: the buttons still render
+     and show a "coming soon" message instead of a dead link.
+     ================================================================== -->
+<script>
+  const LINKS = {
+    appStoreUrl: "",          // e.g. "https://apps.apple.com/jp/app/id0000000000"
+    playStoreUrl: "",         // e.g. "https://play.google.com/store/apps/details?id=dev.opensign.opensign"
+    macUrl: "https://github.com/faralidev/opensign-site/releases/latest/download/OpenSign-macos.dmg",
+    windowsUrl: "https://github.com/faralidev/opensign-site/releases/latest/download/OpenSign-Setup.zip",
+    // Direct Android download: the APK is placed beside this page (the
+    // deploy script pushes everything in site/ to the Pages repo).
+    apkUrl: "OpenSign.apk",
+    githubReleasesUrl: "https://github.com/faralidev/opensign-site/releases",
+    // Desktop apps are free — these buttons just download the apps.
+    // Mobile subscriptions are handled inside the iOS/Android apps by
+    // Apple and Google directly (no external checkout needed).
+  };
+</script>
+<!-- ================== END OF EDITABLE LINKS BLOCK ================== -->
+
+<style>
+  /* ---- i18n & first-run additions ---- */
+  .lang-switch {
+    appearance: none;
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+    border-radius: 999px;
+    padding: .28rem .7rem;
+    font: inherit;
+    font-size: .8rem;
+    cursor: pointer;
+  }
+  .free-banner {
+    margin-block-start: 1rem;
+    display: inline-flex;
+    gap: .55rem;
+    align-items: flex-start;
+    background: color-mix(in srgb, var(--teal-600) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--teal-600) 35%, transparent);
+    color: var(--teal-700);
+    border-radius: 12px;
+    padding: .7rem .95rem;
+    font-size: .92rem;
+    line-height: 1.45;
+    max-width: 34rem;
+    text-align: start;
+  }
+  .free-banner svg { width: 17px; height: 17px; flex: none; margin-top: .18rem; }
+  .first-run {
+    margin-block-start: 1.6rem;
+    background: color-mix(in srgb, var(--ink) 4%, transparent);
+    border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+    border-radius: 16px;
+    padding: 1.2rem 1.3rem;
+    text-align: start;
+  }
+  .first-run h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
+  .first-run .why { font-size: .85rem; color: var(--ink-soft); margin: 0 0 .8rem; }
+  .steps { margin: 0; padding-inline-start: 1.3rem; display: grid; gap: .45rem; }
+  .steps li { font-size: .95rem; }
+  .first-run .win-note {
+    margin: .8rem 0 0;
+    font-size: .9rem;
+    color: var(--ink-soft);
+    border-top: 1px dashed color-mix(in srgb, var(--ink) 15%, transparent);
+    padding-block-start: .8rem;
+  }
+  [dir="rtl"] .hero-note, [dir="rtl"] .download-note { text-align: start; }
+</style>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="OpenSign home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#eafffb" stroke-width="2.2" stroke-linecap="round">
+          <path d="M4 16c3-8 5 3 8-4s4 2 8-3"/>
+        </svg>
+      </span>
+      OpenSign
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#features" data-i18n="nav_features">Features</a>
+      <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+      <a href="#download" data-i18n="nav_download">Download</a>
+      <a class="nav-cta" href="#download" data-i18n="nav_get">Get started</a>
+      <select class="lang-switch" id="langSwitch" aria-label="Language"></select>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============================= HERO ============================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="hero_eyebrow">Japanese My Number Card signing</span></span>
+        <h1>OpenSign<span class="accent">.</span></h1>
+        <p class="tagline" data-i18n="hero_tagline">Sign PDFs, images and XML with your Japanese My Number Card — legally binding, fully local.</p>
+
+        <p class="free-banner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <span data-i18n="hero_free">With a USB card reader on Mac or Windows, OpenSign is 100% free, standalone and unlimited — no phone app needed.</span>
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#download" data-i18n="hero_cta1">Download the app</a>
+          <a class="btn btn-ghost" href="#features" data-i18n="hero_cta2">See how it works</a>
+        </div>
+
+        <div class="hero-note">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hero_n1">No account</span></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hero_n2">No trackers</span></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hero_n3">Signing happens on your device</span></span>
+        </div>
+      </div>
+
+      <div class="mockup-stage" aria-hidden="true">
+        <div class="mockup-glow"></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="screen-head"><span>9:41</span><span>OpenSign</span></div>
+            <div class="screen-title">Contract.pdf</div>
+            <div class="screen-sub">Ready to sign with your card</div>
+
+            <div class="doc-card">
+              <div class="doc-top">
+                <span class="pdf">PDF</span>
+                <span>Consulting agreement</span>
+              </div>
+              <div class="doc-lines"><i></i><i></i><i></i><i></i></div>
+              <div class="doc-sign">
+                <svg class="sign-squiggle" viewBox="0 0 120 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 24c9-18 14 6 21-7s9 9 16-3 10 5 17-4 10 6 18-5"/>
+                  <path d="M6 29h94" stroke-dasharray="3 4" stroke-width="1.2" opacity=".5"/>
+                </svg>
+                <span class="signed-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  Signed
+                </span>
+              </div>
+            </div>
+
+            <div class="screen-status">
+              <span class="nfc-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="6" width="18" height="13" rx="2.5"/>
+                  <path d="M3 10h18M7 6V4.5M17 6V4.5"/>
+                  <path d="M15.5 13.2a2.6 2.6 0 0 1 0 3.6M17.8 11.2a5.6 5.6 0 0 1 0 7.6" opacity=".85"/>
+                </svg>
+              </span>
+              <span>
+                <b>My Number Card detected</b>
+                <span>JPKI · signing certificate</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-chip">
+          <span class="mini-card"></span>
+          <span>
+            <strong>Tap to sign</strong>
+            <small>NFC or USB reader</small>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FEATURES ============================ -->
+  <section class="features" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker" data-i18n="feat_kicker">Everything you need</div>
+        <h2 data-i18n="feat_h2">A complete signing workflow that never leaves your device.</h2>
+        <p data-i18n="feat_p">OpenSign talks directly to the JPKI applets on your card, appends a standards-compliant signature to PDFs, and creates detached .sig signatures for BMP, JPEG and XML — saved wherever you choose.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </div>
+          <h3 data-i18n="f1t">Direct signing</h3>
+          <p data-i18n="f1">Pick a PDF or another supported file, tap your card, enter the PIN on your phone. The signed copy is ready in seconds.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v13a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V4.5A1.5 1.5 0 0 1 7.5 3Z"/><path d="M14 3v4h4"/><path d="m9.5 14 1.8 1.8 3.2-3.6"/></svg>
+          </div>
+          <h3 data-i18n="f9t">More than PDFs</h3>
+          <p data-i18n="f9">PDF with an invisible PAdES signature, plus BMP, JPEG and XML with a detached CMS signature (.sig) — on phone and desktop.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M7 10h3l1.5-2.5L14 11l1.5-2.5L17 10"/></svg>
+          </div>
+          <h3 data-i18n="f2t">One-tap pairing</h3>
+          <p data-i18n="f2">Scan the QR code on your desktop with the built-in scanner — or let the two apps find each other on Wi-Fi. After the first pairing, they reconnect on their own.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/><path d="M15.8 8.2a3.4 3.4 0 0 1 0 4.8M18 6a6.6 6.6 0 0 1 0 9.2" opacity=".9"/></svg>
+          </div>
+          <h3 data-i18n="f3t">Phone as card reader</h3>
+          <p data-i18n="f3">No desktop card reader? Put the card on your phone and let your Mac or PC drive the signing session.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/><path d="M9.8 8h4.4M9.8 11h3"/></svg>
+          </div>
+          <h3 data-i18n="f10t">Prompts that follow you</h3>
+          <p data-i18n="f10">Signing from the desktop? Your phone shows only the PIN and “hold your card” prompts. The reader keeps running in the background after the first pairing.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12.5" rx="2"/><path d="M2.5 10h19"/><path d="M6.5 14.5h4"/><rect x="15" y="13" width="3.5" height="3" rx="1"/></svg>
+          </div>
+          <h3 data-i18n="f4t">USB card readers</h3>
+          <p data-i18n="f4">Works with standard PC/SC contact readers on macOS and Windows through the system smart-card stack.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9h5M7 13h10M7 17h7"/><path d="M16 8.5h1"/></svg>
+          </div>
+          <h3 data-i18n="f5t">Card check &amp; contents</h3>
+          <p data-i18n="f5">Read the card's certificates, remaining PIN attempts, and the surface data you unlock with your 4-digit PIN.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.4 3.2 7.6 7.5 9 4.3-1.4 7.5-4.6 7.5-9V6Z"/><path d="m8.7 12 2.3 2.3 4.3-4.6"/></svg>
+          </div>
+          <h3 data-i18n="f6t">Signature verification</h3>
+          <p data-i18n="f6">Inspect existing signatures and confirm the document was signed by the certificate on the card.</p>
+        </article>
+
+        <article class="feature tag-privacy">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.2 6v6.1c0 4.8 3.4 8.2 7.8 9.7 4.4-1.5 7.8-4.9 7.8-9.7V6Z"/><path d="M9.2 12.2 11 14l3.9-4.2"/></svg>
+          </div>
+          <h3 data-i18n="f7t">Privacy by design</h3>
+          <p data-i18n="f7">All processing on-device. No account, no cloud, no analytics. Your card data and PINs never leave the process.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="12" height="9" rx="1.8"/><rect x="16.5" y="8.5" width="5" height="11.5" rx="1.6"/><path d="M6 17h5"/></svg>
+          </div>
+          <h3 data-i18n="f8t">Standalone desktop</h3>
+          <p data-i18n="f8">The macOS and Windows apps work without a phone and without an account — 100% free, forever.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3Z"/></svg>
+          </div>
+          <h3 data-i18n="f11t">Desktop in your language</h3>
+          <p data-i18n="f11">Switch the app between English, 日本語, Русский, 中文 and فارسی whenever you like.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ PRICING ============================ -->
+  <section class="pricing" id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker" data-i18n="price_kicker">Simple pricing</div>
+        <h2 data-i18n="price_h2">Desktop is free. Only wireless phone signing can be Premium.</h2>
+        <p data-i18n="price_p">The macOS and Windows apps are completely free with a USB card reader — unlimited signing, no account, no subscription. Only the phone app, which adds wireless signing without a reader, has the 4-free-then-Premium model.</p>
+      </div>
+
+      <div class="plan-grid">
+        <!-- Free -->
+        <article class="plan">
+          <h3 data-i18n="plan1_h">Free</h3>
+          <div class="price"><span class="amount">¥0</span><span class="per" data-i18n="plan1_per">forever</span></div>
+          <p class="plan-sub" data-i18n="plan1_sub">Desktop with a USB card reader — and the phone app's monthly allowance.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="plan1_li1">Unlimited desktop signing with a USB reader</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="plan1_li2">4 documents per month on the phone</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="plan1_li3">Card check &amp; contents</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="plan1_li4">All processing on-device</span></li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="#download" data-i18n="plan1_btn">Download free</a>
+        </article>
+
+        <!-- Yearly -->
+        <article class="plan is-featured">
+          <span class="plan-flag" data-i18n="plan2_flag">Optional</span>
+          <h3 data-i18n="plan2_h">Premium Yearly</h3>
+          <div class="price"><span class="amount">¥3,800</span><span class="per" data-i18n="plan2_per">/ year</span></div>
+          <p class="plan-sub" data-i18n="plan2_sub">Only needed for wireless phone signing. First 2 weeks free.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="plan2_li1">Unlimited phone signing</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="plan2_li2">Bridge &amp; phone-reader modes</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="plan2_li3">Supports app development</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="plan2_li4">Cancel anytime</span></li>
+          </ul>
+          <p class="checkout-note" data-i18n="plan2_note">Purchased inside the iOS or Android app — required only for wireless phone signing.</p>
+        </article>
+      </div>
+
+      <p class="pricing-foot" data-i18n="price_foot">Desktop apps are 100% free, forever. Mobile subscriptions are processed by Apple or Google; OpenSign never sees your payment details.</p>
+    </div>
+  </section>
+
+  <!-- =========================== DOWNLOADS =========================== -->
+  <section class="downloads" id="download">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker" data-i18n="dl_kicker">Get OpenSign</div>
+        <h2 data-i18n="dl_h2">Available everywhere you sign.</h2>
+        <p data-i18n="dl_p">Standalone desktop apps are free. Add the phone app only if you want to sign wirelessly.</p>
+      </div>
+
+      <div class="store-badges">
+        <a class="store-badge" data-store="appStore" data-badge="apple" href="#">
+          <img src="assets/badges/apple/en.svg" alt="Download on the App Store" width="162" height="54">
+        </a>
+
+        <a class="store-badge" data-store="playStore" data-badge="google" href="#">
+          <img src="assets/badges/google/en.png" alt="Get it on Google Play" width="181" height="54">
+        </a>
+      </div>
+
+      <div class="store-grid">
+
+        <a class="store-btn" data-store="mac" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          <span class="store-text"><small data-i18n="mac_small">Free — Apple silicon &amp; Intel</small><strong data-i18n="mac_strong">Download for macOS</strong></span>
+        </a>
+
+        <a class="store-btn" data-store="windows" href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.1 10.5 4v7.2H3V5.1Zm0 13.8 7.5 1.1v-7.2H3v6.1Zm8.6 1.2L21.5 21v-7.9h-9.9v7.1ZM11.6 4.9v6.3h9.9V3l-9.9 1.9Z"/></svg>
+          <span class="store-text"><small data-i18n="win_small">Free — Windows 10 &amp; 11</small><strong data-i18n="win_strong">Download for Windows</strong></span>
+        </a>
+
+        <a class="store-btn" data-store="apk" href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67c-.18-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85L6.4 9.48A11.6 11.6 0 0 0 2 16.05h20a11.6 11.6 0 0 0-4.4-6.57M8.35 13.9a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2m7.3 0a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2"/></svg>
+          <span class="store-text"><small data-i18n="apk_small">Direct from this site</small><strong data-i18n="apk_strong">Android app (APK)</strong></span>
+        </a>
+      </div>
+
+      <div class="dl-extras">
+        <div class="dl-qr">
+          <div class="dl-qr-code" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="450" height="450" class="segno"><path transform="scale(10)" class="qrline" stroke="#0f766e" d="M2 2.5h7m4 0h4m1 0h2m2 0h1m1 0h1m4 0h2m1 0h1m3 0h7m-41 1h1m5 0h1m1 0h1m2 0h6m2 0h1m1 0h2m1 0h1m3 0h1m1 0h2m2 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m4 0h1m1 0h2m3 0h3m4 0h1m3 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m2 0h2m1 0h1m6 0h1m1 0h4m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m3 0h2m1 0h1m2 0h1m4 0h1m4 0h3m1 0h1m3 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h1m5 0h2m3 0h1m4 0h1m3 0h2m1 0h1m2 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h3m7 0h1m2 0h2m1 0h3m2 0h1m2 0h1m-29 1h4m2 0h1m1 0h1m1 0h1m1 0h1m3 0h4m3 0h1m1 0h1m1 0h2m1 0h2m3 0h1m-40 1h1m2 0h2m5 0h1m1 0h2m1 0h2m2 0h2m5 0h3m1 0h1m3 0h4m2 0h1m-40 1h6m2 0h2m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m5 0h1m-41 1h1m2 0h3m3 0h1m2 0h2m4 0h1m3 0h2m3 0h1m1 0h1m1 0h2m2 0h3m2 0h1m-41 1h2m2 0h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h4m3 0h4m2 0h1m5 0h1m-39 1h1m1 0h3m5 0h1m1 0h2m1 0h1m2 0h1m2 0h2m5 0h2m3 0h3m1 0h1m1 0h1m-41 1h3m3 0h1m2 0h3m2 0h1m1 0h1m2 0h3m1 0h1m2 0h2m1 0h1m2 0h3m1 0h2m2 0h1m-41 1h2m1 0h1m4 0h3m1 0h1m1 0h3m1 0h1m1 0h2m2 0h7m6 0h1m1 0h2m-41 1h3m2 0h3m5 0h3m6 0h3m4 0h1m1 0h1m3 0h1m-36 1h1m7 0h1m3 0h1m1 0h8m3 0h2m1 0h2m3 0h4m1 0h1m1 0h1m-41 1h2m2 0h5m4 0h3m1 0h3m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m1 0h1m2 0h1m-41 1h1m1 0h1m2 0h1m3 0h1m1 0h1m1 0h1m5 0h1m3 0h1m1 0h1m3 0h2m1 0h1m1 0h2m1 0h1m1 0h2m-41 1h1m2 0h1m2 0h4m2 0h1m1 0h1m2 0h2m1 0h2m1 0h2m1 0h2m2 0h1m2 0h1m3 0h1m1 0h1m-36 1h1m2 0h4m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m2 0h2m2 0h1m2 0h4m3 0h1m-35 1h2m1 0h2m2 0h1m1 0h2m2 0h1m1 0h2m1 0h1m2 0h1m1 0h1m4 0h1m3 0h1m1 0h1m-41 1h1m2 0h2m10 0h1m5 0h1m3 0h1m3 0h2m4 0h3m1 0h1m-39 1h1m1 0h1m1 0h5m2 0h1m3 0h1m1 0h2m1 0h5m1 0h1m1 0h1m2 0h2m4 0h2m-39 1h4m5 0h1m1 0h2m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h3m2 0h1m1 0h3m1 0h1m1 0h1m-41 1h1m5 0h6m2 0h1m2 0h1m3 0h1m2 0h1m1 0h2m2 0h1m1 0h1m3 0h1m3 0h1m-40 1h3m3 0h2m3 0h1m1 0h2m2 0h3m1 0h1m1 0h1m1 0h4m1 0h3m1 0h1m1 0h1m1 0h2m-41 1h4m2 0h1m1 0h2m1 0h3m2 0h1m3 0h1m1 0h2m1 0h1m3 0h1m2 0h1m-33 1h2m1 0h1m1 0h1m5 0h1m1 0h1m1 0h1m3 0h2m1 0h1m2 0h1m2 0h1m1 0h1m3 0h3m1 0h3m-39 1h1m3 0h2m2 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m2 0h1m1 0h2m1 0h1m1 0h1m-38 1h1m6 0h1m2 0h2m1 0h1m1 0h2m2 0h5m2 0h1m1 0h3m2 0h1m-37 1h3m2 0h2m2 0h4m2 0h5m1 0h1m2 0h2m1 0h1m1 0h1m2 0h6m1 0h2m-33 1h1m5 0h5m1 0h1m3 0h2m1 0h1m2 0h3m3 0h1m3 0h1m-41 1h7m1 0h2m1 0h2m3 0h1m1 0h2m1 0h1m1 0h2m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m-41 1h1m5 0h1m1 0h4m1 0h5m4 0h1m3 0h2m1 0h1m2 0h1m3 0h2m2 0h1m-41 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h3m1 0h1m1 0h2m3 0h1m3 0h7m3 0h1m-41 1h1m1 0h3m1 0h1m2 0h5m1 0h1m3 0h3m2 0h5m1 0h2m3 0h1m1 0h4m-41 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m7 0h2m3 0h3m3 0h4m-41 1h1m5 0h1m2 0h1m1 0h2m1 0h1m6 0h1m2 0h2m1 0h3m2 0h1m1 0h2m1 0h1m1 0h2m-41 1h7m5 0h1m2 0h2m1 0h1m3 0h1m1 0h1m1 0h2m1 0h1m2 0h1m2 0h3m1 0h1"/></svg></div>
+          <p data-i18n="dl_qr_label">Point your phone's camera at this code to download the Android app (APK).</p>
+        </div>
+        <a class="gh-link" data-store="github" href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          <span data-i18n="gh_link">All downloads on GitHub</span>
+        </a>
+      </div>
+
+      <div class="first-run">
+        <h3 data-i18n="first_title">First launch on macOS</h3>
+        <p class="why" data-i18n="first_intro">The app is not notarized yet, so macOS asks for one extra confirmation — this is normal for independently distributed apps.</p>
+        <ol class="steps">
+          <li data-i18n="first_s1">Open the downloaded OpenSign.dmg and drag OpenSign to your Applications folder.</li>
+          <li data-i18n="first_s2">Eject the disk image, then start OpenSign from Applications or Launchpad.</li>
+          <li data-i18n="first_s3">If macOS says OpenSign is "damaged": open Terminal, paste <code>xattr -dr com.apple.quarantine /Applications/OpenSign.app</code> and press Enter. You only do this once.</li>
+          <li data-i18n="first_s4">Or skip this entirely: install with Homebrew — <code>brew install --cask faralidev/tap/opensign</code> — and OpenSign opens without any extra step.</li>
+          <li data-i18n="first_s5">Plug in your USB card reader and insert your My Number Card chip-first.</li>
+        </ol>
+        <p class="win-note" data-i18n="first_win">Windows: after unzipping, if SmartScreen appears click More info → Run anyway. Allow the app on private networks when the firewall asks.</p>
+      </div>
+
+      <div class="download-note">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 1.5"/></svg>
+          <span data-i18n="dl_note1">Desktop apps are 100% free — no subscription, no account.</span>
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.4 3.2 7.6 7.5 9 4.3-1.4 7.5-4.6 7.5-9V6Z"/><path d="M9.2 12.2 11 14l3.9-4.2"/></svg>
+          <span data-i18n="dl_note2">No installer phones home. Works offline after setup.</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= TRUST ============================= -->
+  <section class="trust">
+    <div class="wrap trust-grid">
+      <span class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <span data-i18n="trust1">On-device processing</span>
+      </span>
+      <span class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M4 4l16 16"/></svg>
+        <span data-i18n="trust2">No analytics or trackers</span>
+      </span>
+      <span class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.4 3.2 7.6 7.5 9 4.3-1.4 7.5-4.6 7.5-9V6Z"/></svg>
+        <span data-i18n="trust3">JPKI signatures</span>
+      </span>
+      <span class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        <span data-i18n="trust4">6 interface languages</span>
+      </span>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <span>© <span id="year">2026</span> OpenSign. <span data-i18n="foot_rights">All rights reserved.</span></span>
+      <div class="footer-links">
+        <a href="privacy.html" data-i18n="foot_privacy">Privacy policy</a>
+        <a href="#features" data-i18n="foot_features">Features</a>
+        <a href="#pricing" data-i18n="foot_pricing">Pricing</a>
+        <a href="mailto:support@opensign.app" data-i18n="foot_support">Support</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // ------------------------------------------------------------------
+  // Translations. English is the source of truth; the other languages
+  // mirror site/index.html copy. Persian renders right-to-left.
+  // ------------------------------------------------------------------
+  const I18N = {
+    en: {
+      nav_features: "Features", nav_pricing: "Pricing", nav_download: "Download", nav_get: "Get started",
+      hero_eyebrow: "Japanese My Number Card signing",
+      hero_tagline: "Sign PDFs, images and XML with your Japanese My Number Card — legally binding, fully local.",
+      hero_free: "With a USB card reader on Mac or Windows, OpenSign is 100% free, standalone and unlimited — no phone app needed.",
+      hero_cta1: "Download the app", hero_cta2: "See how it works",
+      hero_n1: "No account", hero_n2: "No trackers", hero_n3: "Signing happens on your device",
+      feat_kicker: "Everything you need",
+      feat_h2: "A complete signing workflow that never leaves your device.",
+      feat_p: "OpenSign talks directly to the JPKI applets on your card, appends a standards-compliant signature to PDFs, and creates detached .sig signatures for BMP, JPEG and XML — saved wherever you choose.",
+      f1t: "Direct signing", f1: "Pick a PDF or another supported file, tap your card, enter the PIN on your phone. The signed copy is ready in seconds.",
+      f2t: "One-tap pairing", f2: "Scan the QR code on your desktop with the built-in scanner — or let the two apps find each other on Wi-Fi. After the first pairing, they reconnect on their own.",
+      f3t: "Phone as card reader", f3: "No desktop card reader? Put the card on your phone and let your Mac or PC drive the signing session.",
+      f4t: "USB card readers", f4: "Works with standard PC/SC contact readers on macOS and Windows through the system smart-card stack.",
+      f5t: "Card check & contents", f5: "Read the card's certificates, remaining PIN attempts, and the surface data you unlock with your 4-digit PIN.",
+      f6t: "Signature verification", f6: "Inspect existing signatures and confirm the document was signed by the certificate on the card.",
+      f7t: "Privacy by design", f7: "All processing on-device. No account, no cloud, no analytics. Your card data and PINs never leave the process.",
+      f8t: "Standalone desktop", f8: "The macOS and Windows apps work without a phone and without an account — 100% free, forever.",
+      f9t: "More than PDFs", f9: "PDF with an invisible PAdES signature, plus BMP, JPEG and XML with a detached CMS signature (.sig) — on phone and desktop.",
+      f10t: "Prompts that follow you", f10: "Signing from the desktop? Your phone shows only the PIN and “hold your card” prompts. The reader keeps running in the background after the first pairing.",
+      f11t: "Desktop in your language", f11: "Switch the app between English, 日本語, Русский, 中文 and فارسی whenever you like.",
+      price_kicker: "Simple pricing",
+      price_h2: "Desktop is free. Only wireless phone signing can be Premium.",
+      price_p: "The macOS and Windows apps are completely free with a USB card reader — unlimited signing, no account, no subscription. Only the phone app, which adds wireless signing without a reader, has the 4-free-then-Premium model.",
+      plan1_h: "Free", plan1_per: "forever",
+      plan1_sub: "Desktop with a USB card reader — and the phone app's monthly allowance.",
+      plan1_li1: "Unlimited desktop signing with a USB reader",
+      plan1_li2: "4 documents per month on the phone",
+      plan1_li3: "Card check & contents",
+      plan1_li4: "All processing on-device",
+      plan1_btn: "Download free",
+      plan2_flag: "Optional", plan2_h: "Premium Yearly", plan2_per: "/ year",
+      plan2_sub: "Only needed for wireless phone signing. First 2 weeks free.",
+      plan2_li1: "Unlimited phone signing",
+      plan2_li2: "Bridge & phone-reader modes",
+      plan2_li3: "Supports app development",
+      plan2_li4: "Cancel anytime",
+      plan2_note: "Purchased inside the iOS or Android app — required only for wireless phone signing.",
+      price_foot: "Desktop apps are 100% free, forever. Mobile subscriptions are processed by Apple or Google; OpenSign never sees your payment details.",
+      dl_kicker: "Get OpenSign", dl_h2: "Available everywhere you sign.",
+      dl_p: "Standalone desktop apps are free. Add the phone app only if you want to sign wirelessly.",
+      as_small: "Download on the", gp_small: "Get it on",
+      apk_small: "Direct from this site",
+      apk_strong: "Android app (APK)",
+      dl_qr_label: "Point your phone's camera at this code to download the Android app (APK).",
+      gh_link: "All downloads on GitHub",
+      as_badge_alt: "Download on the App Store",
+      gp_badge_alt: "Get it on Google Play",
+      mac_small: "Free — Apple silicon & Intel", mac_strong: "Download for macOS",
+      win_small: "Free — Windows 10 & 11", win_strong: "Download for Windows",
+      first_title: "First launch on macOS",
+      first_intro: "The app is not notarized yet, so macOS asks for one extra confirmation — this is normal for independently distributed apps.",
+      first_s1: "Open the downloaded OpenSign.dmg and drag OpenSign to your Applications folder.",
+      first_s2: "Eject the disk image, then start OpenSign from Applications or Launchpad.",
+      first_s3: "If macOS says OpenSign is \u201cdamaged\u201d: open Terminal, paste xattr -dr com.apple.quarantine /Applications/OpenSign.app and press Enter. You only do this once.",
+      first_s4: "Or skip this entirely: install with Homebrew — brew install --cask faralidev/tap/opensign — and OpenSign opens without any extra step.",
+      first_s5: "Plug in your USB card reader and insert your My Number Card chip-first.",
+      first_win: "Windows: after unzipping, if SmartScreen appears click More info → Run anyway. Allow the app on private networks when the firewall asks.",
+      dl_note1: "Desktop apps are 100% free — no subscription, no account.",
+      dl_note2: "No installer phones home. Works offline after setup.",
+      trust1: "On-device processing", trust2: "No analytics or trackers",
+      trust3: "JPKI signatures", trust4: "6 interface languages",
+      foot_rights: "All rights reserved.",
+      foot_privacy: "Privacy policy", foot_features: "Features",
+      foot_pricing: "Pricing", foot_support: "Support",
+      toast_download: "Download link coming soon",
+      toast_checkout: "Checkout link coming soon"
+    },
+    ja: {
+      nav_features: "機能", nav_pricing: "料金", nav_download: "ダウンロード", nav_get: "始める",
+      hero_eyebrow: "マイナンバーカードでの電子署名",
+      hero_tagline: "マイナンバーカードでPDF・画像・XMLに署名 — 法的に有効、完全ローカル。",
+      hero_free: "MacやWindowsでUSBカードリーダーがあれば、OpenSignは100%無料・スタンドアロン・無制限。スマホアプリは不要です。",
+      hero_cta1: "アプリをダウンロード", hero_cta2: "使い方を見る",
+      hero_n1: "アカウント不要", hero_n2: "トラッカーなし", hero_n3: "署名は端末内で完結",
+      feat_kicker: "必要なものはすべて",
+      feat_h2: "端末から出ない、完全な署名ワークフロー。",
+      feat_p: "OpenSignはカード上のJPKIアプレットと直接通信し、PDFには規格準拠の署名を追加、BMP・JPEG・XMLには分離署名（.sig）を作成して、好きな場所に保存します。",
+      f1t: "直接署名", f1: "PDFなどのファイルを選び、カードをタッチしてスマホでPINを入力。署名済みファイルは数秒で完成します。",
+      f2t: "ワンタップでペアリング", f2: "デスクトップのQRコードを内蔵スキャナで読み取るか、同じWi-Fi上で自動検出。一度ペアリングすれば、あとは自動で再接続します。",
+      f3t: "スマホをカードリーダーに", f3: "PC用リーダーがなくても、カードをスマホに置けばMacやPCが署名セッションを操作します。",
+      f4t: "USBカードリーダー", f4: "macOSとWindowsの標準PC/SC接触型リーダーにシステムのスマートカード機能経由で対応します。",
+      f5t: "カード確認・券面情報", f5: "証明書、残りPIN試行回数、4桁のPINで解除できる券面事項を読み取ります。",
+      f6t: "署名の検証", f6: "既存の署名を検査し、カードの証明書による署名であることを確認します。",
+      f7t: "プライバシー・バイ・デザイン", f7: "処理はすべて端末内。アカウントもクラウドも解析もありません。カード情報とPINは外部に出ません。",
+      f8t: "スタンドアロンのデスクトップ版", f8: "macOS・Windowsアプリはスマホもアカウントも不要 — 永久に100%無料です。",
+      f9t: "PDFだけではありません", f9: "PDFは不可視のPAdES署名、BMP・JPEG・XMLは分離型CMS署名（.sig）で署名します。スマホでもデスクトップでも。",
+      f10t: "案内はスマホにだけ", f10: "デスクトップから署名するとき、スマホに表示されるのはPIN入力と「カードをかざす」だけ。リーダーは最初のペアリング後、バックグラウンドで動き続けます。",
+      f11t: "デスクトップも多言語対応", f11: "English、日本語、Русский、中文、فارسی をいつでも切り替えられます。",
+      price_kicker: "シンプルな料金",
+      price_h2: "デスクトップは無料。プレミアムはワイヤレス署名だけ。",
+      price_p: "USBカードリーダーがあればmacOS・Windowsアプリは完全無料 — 署名無制限、アカウントもサブスクリプションも不要。リーダーなしでワイヤレス署名を可能にするスマホアプリだけが「月4件まで無料→プレミアム」のモデルです。",
+      plan1_h: "無料", plan1_per: "ずっと",
+      plan1_sub: "USBカードリーダー付きデスクトップと、スマホアプリの月間枠。",
+      plan1_li1: "USBリーダーでのデスクトップ署名は無制限",
+      plan1_li2: "スマホでは月4件まで",
+      plan1_li3: "カード確認・券面情報",
+      plan1_li4: "処理はすべて端末内",
+      plan1_btn: "無料でダウンロード",
+      plan2_flag: "任意", plan2_h: "プレミアム年額", plan2_per: "/ 年",
+      plan2_sub: "ワイヤレス署名にだけ必要。最初の2週間は無料。",
+      plan2_li1: "スマホでの署名が無制限",
+      plan2_li2: "ブリッジ・スマホリーダーモード",
+      plan2_li3: "アプリ開発を支援します",
+      plan2_li4: "いつでも解約できます",
+      plan2_note: "iOS/Androidアプリ内で購入 — ワイヤレス署名にだけ必要です。",
+      price_foot: "デスクトップアプリは永久に100%無料。スマホの課金はAppleまたはGoogleが処理し、OpenSignが決済情報を見ることはありません。",
+      dl_kicker: "OpenSignを入手", dl_h2: "署名する環境のすべてで使えます。",
+      dl_p: "スタンドアロンのデスクトップアプリは無料。ワイヤレス署名したい場合だけスマホアプリを追加してください。",
+      as_small: "App Storeから", gp_small: "Google Playで",
+      apk_small: "このサイトから直接",
+      apk_strong: "Androidアプリ（APK）",
+      dl_qr_label: "スマホのカメラをこのコードにかざすと、Androidアプリ（APK）を直接ダウンロードできます。",
+      gh_link: "すべてのダウンロードはGitHubで",
+      as_badge_alt: "App Storeからダウンロード",
+      gp_badge_alt: "Google Playで入手",
+      mac_small: "無料 — Appleシリコン＆Intel対応", mac_strong: "macOS用ダウンロード",
+      win_small: "無料 — Windows 10 & 11対応", win_strong: "Windows用ダウンロード",
+      first_title: "macOSで最初に起動するとき",
+      first_intro: "このアプリはまだ公証されていないため、macOSが一度だけ確認を求めます。独立系配布アプリでは通常の動作です。",
+      first_s1: "ダウンロードしたOpenSign.dmgを開き、OpenSignを「アプリケーション」にドラッグします。",
+      first_s2: "ディスクイメージを取り出し、「アプリケーション」またはLaunchpadからOpenSignを起動します。",
+      first_s3: "「破損しているため開けません」と表示されたら：ターミナルを開き、xattr -dr com.apple.quarantine /Applications/OpenSign.app を貼り付けてEnter。必要なのはこの一度だけです。",
+      first_s4: "または Homebrew で brew install --cask faralidev/tap/opensign とすれば、追加手順なしでそのまま開けます。",
+      first_s5: "USBカードリーダーを接続し、マイナンバーカードをICチップ側から差し込みます。",
+      first_win: "Windows：ZIPを展開後、SmartScreenが出たら「詳細情報 → 実行」。ファイアウォールの確認ではプライベートネットワークを許可してください。",
+      dl_note1: "デスクトップアプリは100%無料 — サブスクもアカウントも不要です。",
+      dl_note2: "インストーラが外部に通信することはありません。セットアップ後はオフラインで動作します。",
+      trust1: "端末内で処理", trust2: "解析・トラッカーなし",
+      trust3: "JPKI署名", trust4: "6言語のUI",
+      foot_rights: "All rights reserved.",
+      foot_privacy: "プライバシーポリシー", foot_features: "機能",
+      foot_pricing: "料金", foot_support: "サポート",
+      toast_download: "ダウンロードリンクは準備中です",
+      toast_checkout: "購入リンクは準備中です"
+    },
+    fa: {
+      nav_features: "ویژگی‌ها", nav_pricing: "قیمت", nav_download: "دانلود", nav_get: "شروع کنید",
+      hero_eyebrow: "امضای دیجیتال با کارت مای‌نامبر ژاپن",
+      hero_tagline: "با کارت مای‌نامبر ژاپن روی PDF، تصویر و XML امضا بزنید — دارای اعتبار حقوقی، کاملاً محلی.",
+      hero_free: "با کارت‌خوان USB روی مک یا ویندوز، OpenSign صددرصد رایگان، مستقل و بدون محدودیت است — به اپ گوشی نیاز ندارید.",
+      hero_cta1: "دانلود برنامه", hero_cta2: "نحوه کار را ببینید",
+      hero_n1: "بدون حساب", hero_n2: "بدون ردیاب", hero_n3: "امضا روی دستگاه شما انجام می‌شود",
+      feat_kicker: "هر چه لازم دارید",
+      feat_h2: "گردش کار امضای کامل، بدون خروج از دستگاه شما.",
+      feat_p: "OpenSign مستقیماً با اپلت‌های JPKI روی کارت شما گفتگو می‌کند، امضای استاندارد را به PDF می‌افزاید و برای BMP، JPEG و XML امضای جداگانه (.sig) می‌سازد — و همه را هر جا بخواهید ذخیره می‌کند.",
+      f1t: "امضای مستقیم", f1: "یک PDF یا فایل پشتیبانی‌شده را انتخاب کنید، کارت را تپ کنید و رمز را در گوشی وارد کنید. نسخه امضاشده در چند ثانیه آماده است.",
+      f2t: "جفت‌سازی با یک تپ", f2: "کد QR روی رایانه را با اسکنر داخلی اسکن کنید یا بگذارید دو برنامه روی وای‌فای یکدیگر را پیدا کنند. پس از نخستین جفت‌سازی، خودکار دوباره وصل می‌شوند.",
+      f3t: "گوشی به‌جای کارت‌خوان", f3: "کارت‌خوان ندارید؟ کارت را روی گوشی بگذارید تا مک یا رایانه شما نشست امضا را مدیریت کند.",
+      f4t: "کارت‌خوان‌های USB", f4: "با کارت‌خوان‌های تماسی استاندارد PC/SC در مک و ویندوز از طریق سرویس هوشمند سیستم کار می‌کند.",
+      f5t: "بررسی و محتوای کارت", f5: "گواهی‌های کارت، تعداد تلاش باقی‌مانده رمز و داده‌های سطح کارت را که با رمز ۴رقمی باز می‌کنید می‌خواند.",
+      f6t: "بررسی امضا", f6: "امضاهای موجود را بررسی و تأیید می‌کند که سند با گواهی روی کارت امضا شده است.",
+      f7t: "حریم خصوصی در طراحی", f7: "همه پردازش‌ها روی دستگاه. بدون حساب، بدون ابر، بدون تحلیل. داده کارت و رمز هرگز از فرآیند خارج نمی‌شوند.",
+      f8t: "دسکتاپ مستقل", f8: "برنامه‌های مک و ویندوز بدون گوشی و بدون حساب کار می‌کنند — برای همیشه ۱۰۰٪ رایگان.",
+      f9t: "فراتر از PDF", f9: "PDF با امضای نامرئی PAdES، و BMP، JPEG و XML با امضای جداگانه CMS (.sig) — هم در گوشی هم در دسکتاپ.",
+      f10t: "راهنمایی‌ها روی گوشی", f10: "وقتی از دسکتاپ امضا می‌کنید، گوشی فقط رمز و پیام «کارت را نگه دارید» را نشان می‌دهد. کارت‌خوان پس از نخستین جفت‌سازی در پس‌زمینه فعال می‌ماند.",
+      f11t: "دسکتاپ به زبان شما", f11: "زبان برنامه را هر زمان بین English، 日本語، Русский، 中文 و فارسی تغییر دهید.",
+      price_kicker: "قیمت ساده",
+      price_h2: "دسکتاپ رایگان است. فقط امضای بی‌سیمِ گوشی می‌تواند پرمیوم باشد.",
+      price_p: "برنامه‌های مک و ویندوز با کارت‌خوان USB کاملاً رایگان‌اند — امضای نامحدود، بدون حساب و اشتراک. فقط اپ گوشی که امضای بی‌سیم بدون کارت‌خوان را می‌افزاید، مدل «۴ سند رایگان در ماه و سپس پرمیوم» دارد.",
+      plan1_h: "رایگان", plan1_per: "برای همیشه",
+      plan1_sub: "دسکتاپ با کارت‌خوان USB — و سهم ماهانه اپ گوشی.",
+      plan1_li1: "امضای نامحدود دسکتاپ با کارت‌خوان USB",
+      plan1_li2: "۴ سند در ماه روی گوشی",
+      plan1_li3: "بررسی و محتوای کارت",
+      plan1_li4: "همه پردازش‌ها روی دستگاه",
+      plan1_btn: "دانلود رایگان",
+      plan2_flag: "اختیاری", plan2_h: "پرمیوم سالانه", plan2_per: "/ سال",
+      plan2_sub: "فقط برای امضای بی‌سیم با گوشی لازم است. دو هفته اول رایگان.",
+      plan2_li1: "امضای نامحدود با گوشی",
+      plan2_li2: "حالت‌های پل و کارت‌خوانِ گوشی",
+      plan2_li3: "پشتیبانی از توسعه برنامه",
+      plan2_li4: "لغو در هر زمان",
+      plan2_note: "درون اپ iOS یا اندروید خریداری می‌شود — فقط برای امضای بی‌سیم با گوشی لازم است.",
+      price_foot: "برنامه‌های دسکتاپ برای همیشه ۱۰۰٪ رایگان‌اند. اشتراک موبایل توسط اپل یا گوگل پردازش می‌شود؛ OpenSign هرگز جزئیات پرداخت شما را نمی‌بیند.",
+      dl_kicker: "دریافت OpenSign", dl_h2: "هر جا امضا می‌کنید، در دسترس است.",
+      dl_p: "برنامه‌های مستقل دسکتاپ رایگان‌اند. فقط اگر می‌خواهید بی‌سیم امضا کنید، اپ گوشی را بیفزایید.",
+      as_small: "دانلود از", gp_small: "دریافت از",
+      apk_small: "مستقیم از این سایت",
+      apk_strong: "اپلیکیشن اندروید (APK)",
+      dl_qr_label: "دوربین گوشی را روی این کد بگیرید تا اپلیکیشن اندروید (APK) مستقیماً دانلود شود.",
+      gh_link: "همه دانلودها در GitHub",
+      as_badge_alt: "از App Store دانلود کنید",
+      gp_badge_alt: "از Google Play دریافت کنید",
+      mac_small: "رایگان — Apple silicon و Intel", mac_strong: "دانلود برای macOS",
+      win_small: "رایگان — ویندوز ۱۰ و ۱۱", win_strong: "دانلود برای ویندوز",
+      first_title: "اولین اجرا در مک",
+      first_intro: "این برنامه هنوز نااریز (notarize) نشده است، بنابراین مک یک تأیید اضافه می‌خواهد — برای برنامه‌های مستقل طبیعی است.",
+      first_s1: "فایل OpenSign.dmg دانلودشده را باز کنید و OpenSign را به پوشه Applications بکشید.",
+      first_s2: "فایل دیسک را خارج کنید، سپس OpenSign را از Applications یا Launchpad اجرا کنید.",
+      first_s3: "اگر مک گفت برنامه «آسیب‌دیده» است: برنامه Terminal را باز کنید، دستور xattr -dr com.apple.quarantine /Applications/OpenSign.app را بچسبانید و Enter بزنید. فقط یک بار لازم است.",
+      first_s4: "یا با Homebrew: brew install --cask faralidev/tap/opensign — بدون هیچ مرحله اضافه‌ای باز می‌شود.",
+      first_s5: "کارت‌خوان USB را وصل کنید و کارت مای‌نامبر را با سمت تراشه داخل کنید.",
+      first_win: "ویندوز: پس از باز کردن ZIP، اگر SmartScreen ظاهر شد More info → Run anyway را بزنید. در پیام فایروال، شبکه‌های خصوصی را مجاز کنید.",
+      dl_note1: "برنامه‌های دسکتاپ ۱۰۰٪ رایگان‌اند — بدون اشتراک و حساب.",
+      dl_note2: "نصب‌کننده به جایی گزارش نمی‌دهد. پس از راه‌اندازی، آفلاین کار می‌کند.",
+      trust1: "پردازش روی دستگاه", trust2: "بدون تحلیل و ردیاب",
+      trust3: "امضای JPKI", trust4: "۶ زبان رابط",
+      foot_rights: "همه حقوق محفوظ است.",
+      foot_privacy: "سیاست حریم خصوصی", foot_features: "ویژگی‌ها",
+      foot_pricing: "قیمت", foot_support: "پشتیبانی",
+      toast_download: "لینک دانلود به‌زودی",
+      toast_checkout: "لینک خرید به‌زودی"
+    },
+    ru: {
+      nav_features: "Возможности", nav_pricing: "Цены", nav_download: "Скачать", nav_get: "Начать",
+      hero_eyebrow: "Подпись картой My Number (Япония)",
+      hero_tagline: "Подписывайте PDF, изображения и XML японской картой My Number — юридически значимо, полностью локально.",
+      hero_free: "С USB-ридером карт на Mac или Windows OpenSign на 100% бесплатен, автономен и без ограничений — телефон не нужен.",
+      hero_cta1: "Скачать приложение", hero_cta2: "Как это работает",
+      hero_n1: "Без аккаунта", hero_n2: "Без трекеров", hero_n3: "Подпись происходит на вашем устройстве",
+      feat_kicker: "Всё необходимое",
+      feat_h2: "Полный процесс подписи, не покидающий ваше устройство.",
+      feat_p: "OpenSign напрямую обращается к апплетам JPKI на карте, добавляет соответствующую стандартам подпись в PDF и создаёт отдельную подпись .sig для BMP, JPEG и XML — файлы сохраняются куда вы выберете.",
+      f1t: "Прямая подпись", f1: "Выберите PDF или другой поддерживаемый файл, приложите карту, введите PIN на телефоне. Подписанный файл готов за секунды.",
+      f2t: "Сопряжение в одно касание", f2: "Отсканируйте QR-код на компьютере встроенным сканером или позвольте приложениям найти друг друга по Wi-Fi. После первого сопряжения они переподключаются сами.",
+      f3t: "Телефон как ридер", f3: "Нет ридера для компьютера? Положите карту на телефон — Mac или ПК управляет сессией подписи.",
+      f4t: "USB-ридеры", f4: "Работает со стандартными контактными ридерами PC/SC на macOS и Windows через системный стек смарт-карт.",
+      f5t: "Проверка карты и содержимое", f5: "Читает сертификаты карты, оставшиеся попытки PIN и данные поверхности, открываемые 4-значным PIN.",
+      f6t: "Проверка подписи", f6: "Показывает существующие подписи и подтверждает, что документ подписан сертификатом с карты.",
+      f7t: "Приватность по умолчанию", f7: "Вся обработка на устройстве. Без аккаунта, облака и аналитики. Данные карты и PIN не покидают процесс.",
+      f8t: "Автономный десктоп", f8: "Приложения macOS и Windows работают без телефона и аккаунта — навсегда 100% бесплатно.",
+      f9t: "Не только PDF", f9: "PDF с невидимой подписью PAdES, а BMP, JPEG и XML — с отдельной подписью CMS (.sig). И на телефоне, и на десктопе.",
+      f10t: "Подсказки всегда на телефоне", f10: "Подписываете с десктопа? Телефон покажет только ввод PIN и «приложите карту». Ридер продолжает работать в фоне после первого сопряжения.",
+      f11t: "Десктоп на вашем языке", f11: "Переключайте язык приложения между English, 日本語, Русский, 中文 и فارسی в любой момент.",
+      price_kicker: "Простые цены",
+      price_h2: "Десктоп бесплатен. Премиум — только для беспроводной подписи с телефона.",
+      price_p: "Приложения для macOS и Windows полностью бесплатны с USB-ридером — безлимитная подпись, без аккаунта и подписки. Только телефонное приложение, добавляющее беспроводную подпись без ридера, имеет модель «4 документа в месяц бесплатно, затем Премиум».",
+      plan1_h: "Бесплатно", plan1_per: "навсегда",
+      plan1_sub: "Десктоп с USB-ридером — и месячная квота телефонного приложения.",
+      plan1_li1: "Безлимитная подпись на десктопе с USB-ридером",
+      plan1_li2: "4 документа в месяц на телефоне",
+      plan1_li3: "Проверка карты и содержимое",
+      plan1_li4: "Вся обработка на устройстве",
+      plan1_btn: "Скачать бесплатно",
+      plan2_flag: "Опционально", plan2_h: "Премиум на год", plan2_per: "/ год",
+      plan2_sub: "Нужен только для беспроводной подписи с телефона. Первые 2 недели бесплатно.",
+      plan2_li1: "Безлимитная подпись с телефона",
+      plan2_li2: "Режимы моста и телефона-ридера",
+      plan2_li3: "Поддерживает разработку приложения",
+      plan2_li4: "Отмена в любой момент",
+      plan2_note: "Покупается внутри приложения iOS или Android — нужно только для беспроводной подписи с телефона.",
+      price_foot: "Десктоп-приложения на 100% бесплатны навсегда. Мобильные подписки обрабатывают Apple или Google; OpenSign не видит ваши платёжные данные.",
+      dl_kicker: "Скачать OpenSign", dl_h2: "Доступно там, где вы подписываете.",
+      dl_p: "Автономные десктоп-приложения бесплатны. Телефонное приложение нужно только для беспроводной подписи.",
+      as_small: "Скачать в", gp_small: "Доступно в",
+      apk_small: "Напрямую с этого сайта",
+      apk_strong: "Приложение для Android (APK)",
+      dl_qr_label: "Наведите камеру телефона на этот код, чтобы напрямую скачать приложение для Android (APK).",
+      gh_link: "Все загрузки — на GitHub",
+      as_badge_alt: "Загрузите в App Store",
+      gp_badge_alt: "Доступно в Google Play",
+      mac_small: "Бесплатно — Apple silicon и Intel", mac_strong: "Скачать для macOS",
+      win_small: "Бесплатно — Windows 10 и 11", win_strong: "Скачать для Windows",
+      first_title: "Первый запуск на macOS",
+      first_intro: "Приложение ещё не нотаризовано, поэтому macOS запросит одно подтверждение — это нормально для независимого распространения.",
+      first_s1: "Откройте скачанный OpenSign.dmg и перетащите OpenSign в папку «Программы».",
+      first_s2: "Извлеките образ диска, затем запустите OpenSign из «Программ» или Launchpad.",
+      first_s3: "Если macOS сообщит, что приложение «повреждено»: откройте Терминал, вставьте xattr -dr com.apple.quarantine /Applications/OpenSign.app и нажмите Enter. Это нужно сделать один раз.",
+      first_s4: "Либо установите через Homebrew: brew install --cask faralidev/tap/opensign — приложение откроется без дополнительных шагов.",
+      first_s5: "Подключите USB-ридер и вставьте карту My Number чипом вперёд.",
+      first_win: "Windows: после распаковки ZIP при появлении SmartScreen нажмите «Подробнее → Выполнить в любом случае». В запросе брандмауэра разрешите частные сети.",
+      dl_note1: "Десктоп-приложения на 100% бесплатны — без подписки и аккаунта.",
+      dl_note2: "Установщик никуда не звонит. После установки работает офлайн.",
+      trust1: "Обработка на устройстве", trust2: "Без аналитики и трекеров",
+      trust3: "Подписи JPKI", trust4: "6 языков интерфейса",
+      foot_rights: "Все права защищены.",
+      foot_privacy: "Политика конфиденциальности", foot_features: "Возможности",
+      foot_pricing: "Цены", foot_support: "Поддержка",
+      toast_download: "Ссылка на скачивание скоро появится",
+      toast_checkout: "Ссылка на покупку скоро появится"
+    },
+    zh: {
+      nav_features: "功能", nav_pricing: "价格", nav_download: "下载", nav_get: "开始使用",
+      hero_eyebrow: "日本个人编号卡签名",
+      hero_tagline: "用日本个人编号卡签署 PDF、图片和 XML — 具有法律效力，完全本地化。",
+      hero_free: "在 Mac 或 Windows 上配合 USB 读卡器，OpenSign 100% 免费、独立、不限次数 — 无需手机应用。",
+      hero_cta1: "下载应用", hero_cta2: "了解工作方式",
+      hero_n1: "无需账户", hero_n2: "无跟踪器", hero_n3: "签名全程在您的设备上完成",
+      feat_kicker: "应有尽有",
+      feat_h2: "完整签名流程，数据永不离开您的设备。",
+      feat_p: "OpenSign 直接与卡上的 JPKI 小程序通信，为 PDF 追加符合标准的签名，并为 BMP、JPEG 和 XML 生成分离式 .sig 签名 — 保存到您选择的位置。",
+      f1t: "直接签名", f1: "选择 PDF 或其他支持的文件，触碰卡片，在手机上输入 PIN。几秒钟即可完成签署。",
+      f2t: "一键配对", f2: "用内置扫描器扫描电脑上的二维码，或让两个应用在同一 Wi-Fi 下自动发现。首次配对后会自动重连。",
+      f3t: "手机当读卡器", f3: "没有电脑读卡器？把卡放在手机上，让 Mac 或电脑驱动签名过程。",
+      f4t: "USB 读卡器", f4: "在 macOS 和 Windows 上通过系统智能卡服务支持标准 PC/SC 接触式读卡器。",
+      f5t: "卡片检查与内容", f5: "读取卡内证书、剩余 PIN 次数，以及用 4 位 PIN 解锁的卡面信息。",
+      f6t: "签名验证", f6: "检查现有签名，确认文档确实由卡上的证书签署。",
+      f7t: "隐私优先设计", f7: "所有处理都在本机完成。无账户、无云端、无分析。卡片数据和 PIN 永不离开进程。",
+      f8t: "独立桌面版", f8: "macOS 和 Windows 应用无需手机、无需账户即可使用 — 永久 100% 免费。",
+      f9t: "不止 PDF", f9: "PDF 使用不可见的 PAdES 签名，BMP、JPEG 和 XML 使用分离式 CMS 签名（.sig）— 手机和桌面均支持。",
+      f10t: "提示只在手机上", f10: "从桌面签名时，手机只显示 PIN 输入和「请持卡」提示。首次配对后，读卡器会在后台持续运行。",
+      f11t: "桌面版支持您的语言", f11: "随时在 English、日本語、Русский、中文 和 فارسی 之间切换应用语言。",
+      price_kicker: "价格简单",
+      price_h2: "桌面版免费。只有无线手机签名才需要 Premium。",
+      price_p: "配合 USB 读卡器，macOS 和 Windows 应用完全免费 — 不限次数、无账户、无订阅。只有为无读卡器场景提供无线签名的手机应用采用「每月 4 份免费，之后 Premium」的模式。",
+      plan1_h: "免费", plan1_per: "永久",
+      plan1_sub: "带 USB 读卡器的桌面版 — 以及手机应用的每月额度。",
+      plan1_li1: "USB 读卡器桌面签名不限次数",
+      plan1_li2: "手机端每月 4 份",
+      plan1_li3: "卡片检查与内容",
+      plan1_li4: "所有处理都在本机",
+      plan1_btn: "免费下载",
+      plan2_flag: "可选", plan2_h: "Premium 年付", plan2_per: "/ 年",
+      plan2_sub: "仅无线手机签名需要。前 2 周免费。",
+      plan2_li1: "手机签名不限次数",
+      plan2_li2: "桥接与手机读卡器模式",
+      plan2_li3: "支持应用开发",
+      plan2_li4: "随时取消",
+      plan2_note: "在 iOS 或 Android 应用内购买 — 仅无线手机签名需要。",
+      price_foot: "桌面应用永久 100% 免费。移动订阅由 Apple 或 Google 处理；OpenSign 不会看到您的支付信息。",
+      dl_kicker: "获取 OpenSign", dl_h2: "在您签名的一切场景可用。",
+      dl_p: "独立桌面应用免费。只有想无线签名时才需要手机应用。",
+      as_small: "从下载", gp_small: "在获取",
+      apk_small: "直接从本站下载",
+      apk_strong: "Android 应用（APK）",
+      dl_qr_label: "用手机相机扫描此码，直接下载 Android 应用（APK）。",
+      gh_link: "所有下载均在 GitHub",
+      as_badge_alt: "在 App Store 下载",
+      gp_badge_alt: "在 Google Play 获取",
+      mac_small: "免费 — 支持 Apple 芯片与 Intel", mac_strong: "下载 macOS 版",
+      win_small: "免费 — Windows 10 和 11", win_strong: "下载 Windows 版",
+      first_title: "macOS 首次启动",
+      first_intro: "应用尚未公证，因此 macOS 会要求一次额外确认 — 这对独立分发的应用是正常现象。",
+      first_s1: "打开下载的 OpenSign.dmg，将 OpenSign 拖入「应用程序」文件夹。",
+      first_s2: "推出磁盘映像，然后从「应用程序」或启动台启动 OpenSign。",
+      first_s3: "如果 macOS 提示应用「已损坏」：打开「终端」，粘贴 xattr -dr com.apple.quarantine /Applications/OpenSign.app 并回车。只需操作一次。",
+      first_s4: "或者直接用 Homebrew 安装：brew install --cask faralidev/tap/opensign — 无需任何额外步骤即可打开。",
+      first_s5: "插入 USB 读卡器，将个人编号卡芯片朝内插入。",
+      first_win: "Windows：解压后如果出现 SmartScreen，点按「更多信息 → 仍要运行」。防火墙提示时允许专用网络。",
+      dl_note1: "桌面应用 100% 免费 — 无订阅、无账户。",
+      dl_note2: "安装程序不会联机。设置完成后可离线使用。",
+      trust1: "本机处理", trust2: "无分析无跟踪",
+      trust3: "JPKI 签名", trust4: "6 种界面语言",
+      foot_rights: "保留所有权利。",
+      foot_privacy: "隐私政策", foot_features: "功能",
+      foot_pricing: "价格", foot_support: "支持",
+      toast_download: "下载链接即将开放",
+      toast_checkout: "购买链接即将开放"
+    },
+    ko: {
+      nav_features: "기능", nav_pricing: "가격", nav_download: "다운로드", nav_get: "시작하기",
+      hero_eyebrow: "일본 마이넘버 카드 서명",
+      hero_tagline: "일본 마이넘버 카드로 PDF, 이미지, XML에 서명하세요 — 법적 효력, 완전한 로컬 처리.",
+      hero_free: "맥이나 윈도우에서 USB 카드 리더기를 사용하면 OpenSign은 100% 무료, 독립형, 무제한입니다 — 폰 앱이 필요 없습니다.",
+      hero_cta1: "앱 다운로드", hero_cta2: "작동 방식 보기",
+      hero_n1: "계정 불필요", hero_n2: "추적기 없음", hero_n3: "서명은 기기에서만 이루어집니다",
+      feat_kicker: "필요한 모든 것",
+      feat_h2: "기기를 벗어나지 않는 완전한 서명 워크플로.",
+      feat_p: "OpenSign은 카드의 JPKI 애플릿과 직접 통신해 PDF에는 표준 준수 서명을 추가하고, BMP·JPEG·XML에는 분리형 CMS 서명(.sig)을 만들어 원하는 위치에 저장합니다.",
+      f1t: "직접 서명", f1: "PDF나 지원되는 파일을 고르고, 카드를 대고, 폰에서 PIN을 입력하세요. 서명된 파일은 몇 초 안에 완성됩니다.",
+      f2t: "한 번의 탭으로 페어링", f2: "데스크톱의 QR 코드를 내장 스캐너로 스캔하거나 같은 Wi-Fi에서 두 앱이 서로를 찾게 하세요. 처음 한 번 페어링하면 이후에는 자동으로 다시 연결됩니다.",
+      f3t: "폰이 카드 리더기로", f3: "PC용 리더기가 없나요? 카드를 폰에 올리고 맥이나 PC가 서명 세션을 진행합니다.",
+      f4t: "USB 카드 리더기", f4: "macOS와 Windows의 표준 PC/SC 접촉식 리더기를 시스템 스마트카드 스택으로 지원합니다.",
+      f5t: "카드 점검 및 내용", f5: "카드의 인증서, 남은 PIN 시도 횟수, 4자리 PIN으로 여는 표면 정보를 읽습니다.",
+      f6t: "서명 검증", f6: "기존 서명을 검사하고 문서가 카드의 인증서로 서명되었는지 확인합니다.",
+      f7t: "설계된 프라이버시", f7: "모든 처리는 기기 내부에서. 계정, 클라우드, 분석 없음. 카드 데이터와 PIN은 절대 외부로 나가지 않습니다.",
+      f8t: "독립형 데스크톱", f8: "macOS·Windows 앱은 폰도 계정도 없이 작동합니다 — 영구히 100% 무료.",
+      f9t: "PDF 그 이상", f9: "PDF는 보이지 않는 PAdES 서명으로, BMP·JPEG·XML은 분리형 CMS 서명(.sig)으로 서명합니다 — 폰과 데스크톱 모두.",
+      f10t: "안내는 폰에서만", f10: "데스크톱에서 서명할 때 폰에는 PIN 입력과 '카드를 대세요' 안내만 표시됩니다. 리더기는 첫 페어링 후 백그라운드에서 계속 작동합니다.",
+      f11t: "내 언어로 쓰는 데스크톱", f11: "English, 日本語, Русский, 中文, فارسی 사이에서 언제든 앱 언어를 바꿀 수 있습니다.",
+      price_kicker: "간단한 가격",
+      price_h2: "데스크톱은 무료. 프리미엄은 무선 폰 서명에만 필요합니다.",
+      price_p: "USB 카드 리더기가 있으면 macOS·Windows 앱은 완전히 무료입니다 — 무제한 서명, 계정·구독 없음. 리더기 없이 무선 서명을 가능하게 하는 폰 앱만 '월 4건 무료 후 프리미엄' 모델입니다.",
+      plan1_h: "무료", plan1_per: "영구",
+      plan1_sub: "USB 카드 리더기가 있는 데스크톱 — 그리고 폰 앱의 월간 한도.",
+      plan1_li1: "USB 리더기로 데스크톱 서명 무제한",
+      plan1_li2: "폰에서 월 4건",
+      plan1_li3: "카드 점검 및 내용",
+      plan1_li4: "모든 처리는 기기 내부",
+      plan1_btn: "무료 다운로드",
+      plan2_flag: "선택", plan2_h: "프리미엄 연간", plan2_per: "/년",
+      plan2_sub: "무선 폰 서명에만 필요합니다. 처음 2주 무료.",
+      plan2_li1: "폰 서명 무제한",
+      plan2_li2: "브리지·폰 리더기 모드",
+      plan2_li3: "앱 개발을 지원합니다",
+      plan2_li4: "언제든 해지 가능",
+      plan2_note: "iOS 또는 Android 앱 안에서 구매 — 무선 폰 서명에만 필요합니다.",
+      price_foot: "데스크톱 앱은 영구히 100% 무료입니다. 모바일 구독은 Apple 또는 Google이 처리하며 OpenSign은 결제 정보를 보지 못합니다.",
+      dl_kicker: "OpenSign 받기", dl_h2: "서명하는 모든 곳에서 사용 가능.",
+      dl_p: "독립형 데스크톱 앱은 무료입니다. 무선 서명이 필요할 때만 폰 앱을 추가하세요.",
+      as_small: "에서 다운로드", gp_small: "에서 만나보세요",
+      apk_small: "이 사이트에서 직접",
+      apk_strong: "Android 앱 (APK)",
+      dl_qr_label: "휴대폰 카메라를 이 코드에 대면 Android 앱(APK)을 바로 내려받을 수 있습니다.",
+      gh_link: "모든 다운로드는 GitHub에서",
+      as_badge_alt: "App Store에서 다운로드",
+      gp_badge_alt: "Google Play에서 받기",
+      mac_small: "무료 — Apple 실리콘 및 Intel", mac_strong: "macOS용 다운로드",
+      win_small: "무료 — Windows 10 및 11", win_strong: "Windows용 다운로드",
+      first_title: "macOS 첫 실행",
+      first_intro: "아직 공증(notarization)되지 않아 macOS에서 한 번 확인을 요구합니다 — 독립 배포 앱에서는 정상적인 절차입니다.",
+      first_s1: "다운로드한 OpenSign.dmg를 열고 OpenSign을 '응용 프로그램' 폴더로 드래그하세요.",
+      first_s2: "디스크 이미지를 추출한 뒤 '응용 프로그램' 또는 런치패드에서 OpenSign을 실행하세요.",
+      first_s3: "macOS가 '손상되었습니다'라고 하면: 터미널을 열어 xattr -dr com.apple.quarantine /Applications/OpenSign.app 를 붙여넣고 Enter. 한 번만 하면 됩니다.",
+      first_s4: "또는 Homebrew로 brew install --cask faralidev/tap/opensign 설치하면 추가 단계 없이 바로 열립니다.",
+      first_s5: "USB 카드 리더기를 연결하고 마이넘버 카드를 칩이 안쪽으로 가도록 넣으세요.",
+      first_win: "Windows: ZIP을 푼 후 SmartScreen이 나타나면 '추가 정보 → 실행'. 방화벽 확인 시 개인 네트워크를 허용하세요.",
+      dl_note1: "데스크톱 앱은 100% 무료 — 구독도 계정도 없습니다.",
+      dl_note2: "설치 프로그램은 외부로 연락하지 않습니다. 설정 후 오프라인으로 작동합니다.",
+      trust1: "기기 내 처리", trust2: "분석·추적기 없음",
+      trust3: "JPKI 서명", trust4: "6개 언어 UI",
+      foot_rights: "All rights reserved.",
+      foot_privacy: "개인정보 처리방침", foot_features: "기능",
+      foot_pricing: "가격", foot_support: "지원",
+      toast_download: "다운로드 링크 준비 중",
+      toast_checkout: "결제 링크 준비 중"
+    }
+  };
+
+  const LANGS = [
+    { id: "en", label: "English" },
+    { id: "ja", label: "日本語" },
+    { id: "fa", label: "فارسی" },
+    { id: "ru", label: "Русский" },
+    { id: "zh", label: "中文" },
+    { id: "ko", label: "한국어" },
+  ];
+
+  function applyLang(lang) {
+    const dict = I18N[lang] || I18N.en;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key] != null) el.textContent = dict[key];
+    });
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+    // Official store badges ship per language; Apple has no fa badge and
+    // Google's zh badge is not directly fetchable — both fall back to en.
+    var appleImg = document.querySelector('[data-badge="apple"] img');
+    if (appleImg) {
+      appleImg.src = "assets/badges/apple/" + (lang === "fa" ? "en" : lang) + ".svg";
+      appleImg.alt = dict.as_badge_alt || "Download on the App Store";
+    }
+    var googleImg = document.querySelector('[data-badge="google"] img');
+    if (googleImg) {
+      googleImg.src = "assets/badges/google/" + (lang === "zh" ? "en" : lang) + ".png";
+      googleImg.alt = dict.gp_badge_alt || "Get it on Google Play";
+    }
+    try { localStorage.setItem("opensign.lang", lang); } catch (_) {}
+    const select = document.getElementById("langSwitch");
+    if (select) select.value = lang;
+  }
+
+  (function initLang() {
+    let saved = null;
+    try { saved = localStorage.getItem("opensign.lang"); } catch (_) {}
+    const browser = (navigator.language || "en").slice(0, 2).toLowerCase();
+    const initial = saved || (I18N[browser] ? browser : "en");
+
+    const select = document.getElementById("langSwitch");
+    if (select) {
+      LANGS.forEach(function (l) {
+        const opt = document.createElement("option");
+        opt.value = l.id;
+        opt.textContent = l.label;
+        select.appendChild(opt);
+      });
+      select.value = initial;
+      select.addEventListener("change", function () {
+        applyLang(select.value);
+      });
+    }
+    applyLang(initial);
+  })();
+</script>
+
+<script>
+  // ------------------------------------------------------------------
+  // Link wiring. Values come from the LINKS block at the top of the file.
+  // Empty or "#" values keep the button visible but show a friendly
+  // "coming soon" message instead of navigating.
+  // ------------------------------------------------------------------
+  (function () {
+    var toastEl = document.getElementById("toast");
+    var toastTimer = null;
+
+    function isUnset(url) {
+      return !url || url === "#" || String(url).trim() === "";
+    }
+
+    function toast(message) {
+      if (!toastEl) return;
+      toastEl.textContent = message;
+      toastEl.classList.add("is-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toastEl.classList.remove("is-visible");
+      }, 3200);
+    }
+
+    // Store/download buttons
+    var storeMap = {
+      appStore: LINKS.appStoreUrl,
+      playStore: LINKS.playStoreUrl,
+      mac: LINKS.macUrl,
+      windows: LINKS.windowsUrl,
+      apk: LINKS.apkUrl,
+      github: LINKS.githubReleasesUrl
+    };
+
+    document.querySelectorAll("[data-store]").forEach(function (el) {
+      var key = el.getAttribute("data-store");
+      var url = storeMap[key];
+
+      if (isUnset(url)) {
+        el.setAttribute("href", "#");
+        el.classList.add("is-pending");
+        el.setAttribute("aria-disabled", "true");
+        el.setAttribute("title", "Download link coming soon");
+        el.addEventListener("click", function (event) {
+          event.preventDefault();
+          toast("Download link coming soon");
+        });
+      } else {
+        el.setAttribute("href", url);
+        el.setAttribute("rel", "noopener");
+        el.setAttribute("target", "_blank");
+      }
+    });
+
+    // Checkout buttons
+    var checkoutMap = {
+      yearly: LINKS.appStoreUrl || LINKS.playStoreUrl
+    };
+
+    document.querySelectorAll("[data-plan]").forEach(function (btn) {
+      var plan = btn.getAttribute("data-plan");
+      var url = checkoutMap[plan];
+      var note = document.querySelector('[data-note="' + plan + '"]');
+
+      if (isUnset(url)) {
+        // Graceful disabled state: the note is visible and the button
+        // explains itself instead of doing nothing.
+        btn.classList.add("is-pending");
+        btn.setAttribute("aria-disabled", "true");
+        if (note) note.hidden = false;
+        btn.addEventListener("click", function () {
+          toast("Checkout link coming soon");
+        });
+      } else {
+        if (note) note.hidden = true;
+        btn.addEventListener("click", function () {
+          window.location.href = url;
+        });
+      }
+    });
+
+    // Footer year
+    var yearEl = document.getElementById("year");
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  })();
+</script>
+</body>
+</html>
